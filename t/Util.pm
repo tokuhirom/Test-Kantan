@@ -43,7 +43,9 @@ sub run_test {
         # child
         open(STDOUT, ">", $filename) or die "Cannot redirect";
         open(STDERR, ">", $filename) or die "Cannot redirect";
-        exec $^X, '-Ilib', $path;
+        # Make the output independent of the locale and the time zone.
+        $ENV{TZ} = 'JST-9';
+        exec $^X, '-Ilib', '-It/lib', '-MKantanTestEnv', $path;
         die "Cannot exec";
     }
 }

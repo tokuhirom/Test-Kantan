@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/tokuhirom/Test-Kantan.png?branch=master)](https://travis-ci.org/tokuhirom/Test-Kantan)
+[![Actions Status](https://github.com/tokuhirom/Test-Kantan/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/tokuhirom/Test-Kantan/actions?workflow=test)
 # NAME
 
 Test::Kantan - simple, flexible, fun "Testing framework"
@@ -98,7 +98,7 @@ There is the `ok` function. It takes one code block. The code returns true value
 
     expect($x)->to_be_true;
 
-Here is the `expect` function like RSpec/Jasmine. For more details, please look [Test::Kantan::Expect](https://metacpan.org/pod/Test::Kantan::Expect).
+Here is the `expect` function like RSpec/Jasmine. For more details, please look [Test::Kantan::Expect](https://metacpan.org/pod/Test%3A%3AKantan%3A%3AExpect).
 
 # Utility functions
 
@@ -111,11 +111,11 @@ It means, you can call diag() without worries about the messages is a obstacle.
 
 ## `ignore()`
 
-The same as [Test::Deep::NoTest](https://metacpan.org/pod/Test::Deep::NoTest)'s one. See also ["ignore()" in Test::Deep](https://metacpan.org/pod/Test::Deep#ignore)
+The same as [Test::Deep::NoTest](https://metacpan.org/pod/Test%3A%3ADeep%3A%3ANoTest)'s one. See also ["ignore()" in Test::Deep](https://metacpan.org/pod/Test%3A%3ADeep#ignore)
 
 ## `spy_on()`
 
-The same as ["spy\_on()" in Module::Spy](https://metacpan.org/pod/Module::Spy#my-spy-spy_on-class-object-method)
+The same as ["spy\_on()" in Module::Spy](https://metacpan.org/pod/Module%3A%3ASpy#my-spy-spy_on-class-object-method)
 
 ## `skip_all()`
 

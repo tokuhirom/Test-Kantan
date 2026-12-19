@@ -6,9 +6,13 @@ use 5.010000;
 use autodie;
 use lib 'lib';
 
+# Same environment as t::Util::run_test.
+$ENV{TZ} = 'JST-9';
+my $perl = "$^X -Ilib -It/lib -MKantanTestEnv";
+
 for my $xt (glob('t/cases/*.xt')) {
     (my $expected = $xt) =~ s/\.xt\z/.expected/;
-    my $cmd = "perl -Ilib $xt > $expected";
+    my $cmd = "$perl $xt > $expected";
     system($cmd)==0 or die "ABORT\n";
 }
 
@@ -16,7 +20,7 @@ for my $file (sort <eg/*.t>) {
     for my $reporter (qw(Spec TAP)) {
         for my $power (0, 1) {
             (my $outfile = $file) =~ s/\.t\z/-${reporter}-${power}.out/;
-            my $cmd = "perl -Ilib $file > $outfile";
+            my $cmd = "$perl $file > $outfile";
             local $ENV{KANTAN_REPORTER}=$reporter;
             local $ENV{KANTAN_NOOBSERVER} = $power ? 0 : 1;
             system($cmd)==0 or die "ABORT\n";

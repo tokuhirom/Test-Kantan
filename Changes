@@ -2,6 +2,15 @@ Revision history for Perl extension Test-Kantan
 
 {{$NEXT}}
 
+    - TAP reporter: an exception thrown inside a test is now reported as a
+      failing test. It used to print only a comment, so the test file passed
+      (or was reported as skipped) (#13)
+    - Fixed tests failing depending on the locale, the time zone, or the
+      installed Devel::CodeObserver (#8, #12)
+    - Fixed tests on perl 5.26+ where '.' is not in @INC
+    - Require perl 5.24 or later
+    - Switched the installer to Module::Build::Tiny
+
 0.40 2014-09-22T10:17:28Z
 
     commit f3c9a3a77dc17d6d09c1719f95ad4c317b91f0ba

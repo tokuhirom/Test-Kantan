@@ -100,7 +100,13 @@ sub diag {
 
 sub exception {
     my ($self, %args) = @_;
-    print "Exception: $args{message}";
+    # Report the exception as a failing test. Printing only a comment made
+    # the TAP harness see no failure (or even "skipped") when the test died.
+    $self->{count}++;
+    printf("not ok %d - Exception\n", $self->count);
+    for my $line (split /\n/, $args{message}) {
+        print "# $line\n";
+    }
 }
 
 sub finalize {

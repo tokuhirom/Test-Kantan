@@ -1,4 +1,4 @@
-requires 'perl', '5.010001';
+requires 'perl', '5.024';
 
 requires 'Test::Deep';
 requires 'Scope::Guard';
@@ -15,5 +15,15 @@ on 'test' => sub {
     requires 'Test::Requires';
     requires 'Test::Base::Less';
     requires 'Text::Diff';
+};
+
+on 'configure' => sub {
+    requires 'Module::Build::Tiny', '0.035';
+};
+
+on 'develop' => sub {
+    # Optional modules used by t/04_log_minimal.t
+    requires 'Log::Minimal';
+    requires 'Test::MockTime';
 };
 
